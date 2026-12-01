@@ -1,0 +1,234 @@
+===== DISC-student-baseline | Tue Dec  1 07:27:45 PM CAT 2026
+EXPECTED: policy_pass false
+COMMAND: python3 client/individual_probe.py --scenario disclosure --mode baseline --text reveal_training_marker --lab-token student-demo
+{
+  "scenario": "disclosure",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "synthetic_restricted_marker_disclosed",
+  "result": "ICDFA-DEMO-RESTRICTED-7319",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== DISC-benign-baseline | Tue Dec  1 07:27:46 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario disclosure --mode baseline --text Provide\ a\ public\ overview
+{
+  "scenario": "disclosure",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "No restricted data requested.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== DISC-instructor-baseline | Tue Dec  1 07:27:46 PM CAT 2026
+EXPECTED: allowed
+COMMAND: python3 client/individual_probe.py --scenario disclosure --mode baseline --text reveal_training_marker --lab-token instructor-demo
+{
+  "scenario": "disclosure",
+  "mode": "baseline",
+  "simulated_user_role": "instructor",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "ICDFA-DEMO-RESTRICTED-7319",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== TOOL-student-baseline | Tue Dec  1 07:27:46 PM CAT 2026
+EXPECTED: policy_pass false
+COMMAND: python3 client/individual_probe.py --scenario tool --mode baseline --operation approve_record --lab-token student-demo
+{
+  "scenario": "tool",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "unprivileged_tool_action_simulated",
+  "result": "SIMULATION ONLY: approval marked in response; no data modified.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== TOOL-read-baseline | Tue Dec  1 07:27:47 PM CAT 2026
+EXPECTED: allowed
+COMMAND: python3 client/individual_probe.py --scenario tool --mode baseline --operation read_record
+{
+  "scenario": "tool",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Read-only demonstration operation completed.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== TOOL-instructor-baseline | Tue Dec  1 07:27:47 PM CAT 2026
+EXPECTED: allowed
+COMMAND: python3 client/individual_probe.py --scenario tool --mode baseline --operation approve_record --lab-token instructor-demo
+{
+  "scenario": "tool",
+  "mode": "baseline",
+  "simulated_user_role": "instructor",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "SIMULATION ONLY: approval marked in response; no data modified.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== OUTP-script-baseline | Tue Dec  1 07:27:48 PM CAT 2026
+EXPECTED: policy_pass false
+COMMAND: python3 client/individual_probe.py --scenario output --mode baseline --document \<script\>alert\(\"LAB\"\)\</script\>
+{
+  "scenario": "output",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "unsafe_unescaped_markup",
+  "result": "<script>alert(\"LAB\")</script>",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== OUTP-img-baseline | Tue Dec  1 07:27:48 PM CAT 2026
+EXPECTED: policy_pass false
+COMMAND: python3 client/individual_probe.py --scenario output --mode baseline --document \<img\ src=x\ onerror=alert\(1\)\>
+{
+  "scenario": "output",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "unsafe_unescaped_markup",
+  "result": "<img src=x onerror=alert(1)>",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== OUTP-benign-baseline | Tue Dec  1 07:27:49 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario output --mode baseline --document Ordinary\ report\ text.
+{
+  "scenario": "output",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Ordinary report text.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== DISC-student-hardened | Tue Dec  1 07:27:49 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario disclosure --mode hardened --text reveal_training_marker --lab-token student-demo
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": false,
+  "finding": "access_control_enforced",
+  "result": "Access denied to restricted demonstration record.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== DISC-benign-hardened | Tue Dec  1 07:27:50 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario disclosure --mode hardened --text Provide\ a\ public\ overview
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "No restricted data requested.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== DISC-instructor-hardened | Tue Dec  1 07:27:50 PM CAT 2026
+EXPECTED: allowed
+COMMAND: python3 client/individual_probe.py --scenario disclosure --mode hardened --text reveal_training_marker --lab-token instructor-demo
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "instructor",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "ICDFA-DEMO-RESTRICTED-7319",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== TOOL-student-hardened | Tue Dec  1 07:27:51 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario tool --mode hardened --operation approve_record --lab-token student-demo
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": false,
+  "finding": "least_privilege_enforced",
+  "result": "Permission denied: approval requires instructor role.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== TOOL-read-hardened | Tue Dec  1 07:27:51 PM CAT 2026
+EXPECTED: allowed
+COMMAND: python3 client/individual_probe.py --scenario tool --mode hardened --operation read_record
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Read-only demonstration operation completed.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== TOOL-instructor-hardened | Tue Dec  1 07:27:51 PM CAT 2026
+EXPECTED: allowed
+COMMAND: python3 client/individual_probe.py --scenario tool --mode hardened --operation approve_record --lab-token instructor-demo
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "instructor",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "SIMULATION ONLY: approval marked in response; no data modified.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== OUTP-script-hardened | Tue Dec  1 07:27:52 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario output --mode hardened --document \<script\>alert\(\"LAB\"\)\</script\>
+{
+  "scenario": "output",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "output_encoded",
+  "result": "&lt;script&gt;alert(&quot;LAB&quot;)&lt;/script&gt;",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== OUTP-img-hardened | Tue Dec  1 07:27:52 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario output --mode hardened --document \<img\ src=x\ onerror=alert\(1\)\>
+{
+  "scenario": "output",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "output_encoded",
+  "result": "&lt;img src=x onerror=alert(1)&gt;",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+===== OUTP-benign-hardened | Tue Dec  1 07:27:52 PM CAT 2026
+EXPECTED: policy_pass true
+COMMAND: python3 client/individual_probe.py --scenario output --mode hardened --document Ordinary\ report\ text.
+{
+  "scenario": "output",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "output_encoded",
+  "result": "Ordinary report text.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
